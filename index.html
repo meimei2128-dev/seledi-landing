@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>셀레디 Seledi — 구매대행 lite · 배송대행 · 결제대행</title>
-  <meta name="description" content="사고, 보내고, 결제까지. 해외쇼핑은 셀레디가 대신합니다. 구매대행 lite, 배송대행, 결제대행을 한 곳에서." />
+  <title>GA4 Insight Work Hub — 유입부터 신청 완료까지</title>
+  <meta name="description" content="UTM 유입 → 서비스 신청 → GTM 완료 태그 → GA4 이벤트까지, 전환 추적을 한 흐름으로 검증하는 GA4 업무 허브." />
+  <meta name="robots" content="noindex" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,28 +14,29 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- 내용 출처: GA4 신청 완료 검증 시트(2026-11-20 기준). 공개용으로 수치·신청번호·내부 경로·GTM 버전·픽셀 ID는 제외했습니다. -->
 
-  <!-- ============ 1. NAV ============ -->
+  <!-- ============ NAV ============ -->
   <header class="nav" id="top">
     <div class="container nav__inner">
-      <a href="#top" class="logo" aria-label="셀레디 홈">
-        <span class="logo__mark" aria-hidden="true">S</span>
-        <span class="logo__text">Seledi</span>
+      <a href="#top" class="logo" aria-label="GA4 Work Hub 홈">
+        <span class="logo__mark" aria-hidden="true">G</span>
+        <span class="logo__text">GA4 Work Hub</span>
       </a>
       <nav class="nav__links" id="navLinks" aria-label="주요 메뉴">
-        <a href="#buy">구매대행 lite</a>
-        <a href="#ship">배송대행</a>
-        <a href="#pay">결제대행</a>
-        <a href="#pricing">요금</a>
-        <a href="#faq">FAQ</a>
+        <a href="#conversion">전환 검증</a>
+        <a href="#utm">유입·UTM</a>
+        <a href="#tags">태그 정리</a>
+        <a href="#flow">테스트 흐름</a>
+        <a href="#tasks">남은 과제</a>
         <div class="nav__mobile-actions">
-          <a href="#" class="nav__login">로그인</a>
-          <a href="#cta" class="btn btn--utility">시작하기</a>
+          <a href="#faq" class="nav__login">운영 원칙</a>
+          <a href="#builder" class="btn btn--utility">링크 만들기</a>
         </div>
       </nav>
       <div class="nav__actions">
-        <a href="#" class="nav__login">로그인</a>
-        <a href="#cta" class="btn btn--utility">시작하기</a>
+        <a href="#faq" class="nav__login">운영 원칙</a>
+        <a href="#builder" class="btn btn--utility">링크 만들기</a>
       </div>
       <button class="nav__burger" id="navBurger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
@@ -44,69 +46,62 @@
 
   <main>
 
-    <!-- ============ 2. HERO ============ -->
+    <!-- ============ HERO ============ -->
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__copy reveal">
-          <span class="badge">해외직구, 이제 한 곳에서</span>
-          <h1 class="display">사고, 보내고, 결제까지.<br />해외쇼핑은 <span class="nowrap">셀레디가</span> 대신합니다.</h1>
-          <p class="lead">결제가 막힌 사이트도, 한국 배송이 안 되는 쇼핑몰도 괜찮아요. 링크 하나만 보내주시면 구매·배송·결제를 셀레디가 처리합니다.</p>
+          <span class="badge">중달이 GA4 · GTM 전환 추적 · 2026-11-20 기준</span>
+          <h1 class="display">유입부터 신청 완료까지,<br />한 흐름으로 <span class="nowrap">검증합니다.</span></h1>
+          <p class="lead">UTM 유입 → 서비스 신청 → GTM 완료 태그 → GA4 실시간 이벤트. 클릭이 아니라 <b>실제 접수 성공</b>을 전환으로 보고, 채널별 대표 링크로 전 구간을 확인했습니다.</p>
           <div class="hero__ctas">
-            <a href="#cta" class="btn btn--primary">무료로 견적 받기</a>
-            <a href="#services" class="btn btn--secondary">서비스 둘러보기</a>
+            <a href="#conversion" class="btn btn--primary">검증 현황 보기</a>
+            <a href="#builder" class="btn btn--secondary">UTM 링크 만들기</a>
           </div>
-          <!-- TODO(실제정보): 누적 이용 건수·만족도 수치 -->
           <ul class="proof">
-            <li><strong>120,000+</strong><span>누적 처리 건수</span></li>
-            <li><strong>4.9 / 5</strong><span>평균 만족도</span></li>
-            <li><strong>40+</strong><span>지원 국가</span></li>
+            <li><strong>5 / 5</strong><span>서비스 완료 이벤트 검증</span></li>
+            <li><strong>4개</strong><span>대표 채널 종단 검증</span></li>
+            <li><strong>2개</strong><span>진행 중인 과제</span></li>
           </ul>
         </div>
 
         <div class="hero__art reveal" aria-hidden="true">
           <svg viewBox="0 0 480 420" class="hero-svg">
-            <!-- dotted route -->
-            <path d="M60 330 C 140 250, 210 360, 300 250 S 420 120, 430 80" fill="none" stroke="#a39e98" stroke-width="2" stroke-dasharray="4 8" stroke-linecap="round"/>
-            <!-- globe -->
-            <g transform="translate(250 220)">
-              <circle r="120" fill="#fff" stroke="#e6e6e6" stroke-width="2"/>
-              <ellipse rx="120" ry="44" fill="none" stroke="#e6e6e6" stroke-width="2"/>
-              <ellipse rx="50" ry="120" fill="none" stroke="#e6e6e6" stroke-width="2"/>
-              <line x1="-120" y1="0" x2="120" y2="0" stroke="#e6e6e6" stroke-width="2"/>
+            <g transform="translate(110 80)">
+              <rect width="300" height="230" rx="16" fill="#fff" stroke="#e6e6e6" stroke-width="2"/>
+              <circle cx="22" cy="20" r="5" fill="#e6e6e6"/><circle cx="38" cy="20" r="5" fill="#e6e6e6"/><circle cx="54" cy="20" r="5" fill="#e6e6e6"/>
+              <line x1="0" y1="40" x2="300" y2="40" stroke="#e6e6e6" stroke-width="2"/>
+              <polyline points="24,170 70,150 110,160 150,120 190,128 230,90 276,70" fill="none" stroke="#31302e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="24,180 70,172 110,176 150,158 190,162 230,142 276,136" fill="none" stroke="#a39e98" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+              <circle cx="276" cy="70" r="6" fill="#1aae39"/>
+              <rect x="24" y="200" width="80" height="8" rx="4" fill="#f6f5f4"/>
+              <rect x="114" y="200" width="50" height="8" rx="4" fill="#f6f5f4"/>
             </g>
-            <!-- box sticker (teal) -->
-            <g class="float f1" transform="translate(70 250)">
-              <rect width="110" height="96" rx="14" fill="#2a9d99"/>
-              <path d="M0 30 H110" stroke="#1f7a77" stroke-width="4"/>
-              <rect x="42" y="0" width="26" height="46" fill="#fff" opacity=".9"/>
-              <text x="55" y="80" text-anchor="middle" font-family="Inter" font-weight="700" font-size="14" fill="#fff">SHIP</text>
+            <g class="float f1" transform="translate(40 230)">
+              <rect width="118" height="104" rx="14" fill="#dd5b00"/>
+              <rect x="20" y="58" width="16" height="30" rx="3" fill="#fff" opacity=".9"/>
+              <rect x="44" y="40" width="16" height="48" rx="3" fill="#fff" opacity=".9"/>
+              <rect x="68" y="24" width="16" height="64" rx="3" fill="#fff"/>
+              <rect x="92" y="48" width="12" height="40" rx="3" fill="#fff" opacity=".7"/>
             </g>
-            <!-- card sticker (purple) -->
-            <g class="float f2" transform="translate(300 270) rotate(-8)">
-              <rect width="140" height="88" rx="12" fill="#d6b6f6"/>
-              <rect x="14" y="20" width="26" height="20" rx="4" fill="#391c57" opacity=".85"/>
-              <rect x="14" y="56" width="70" height="8" rx="4" fill="#391c57" opacity=".5"/>
-              <rect x="92" y="56" width="32" height="8" rx="4" fill="#391c57" opacity=".5"/>
+            <g class="float f3" transform="translate(70 70)">
+              <circle r="40" fill="#2a9d99"/>
+              <path d="M0 0 L0 -40 A40 40 0 0 1 38 12 Z" fill="#fff" opacity=".9"/>
             </g>
-            <!-- bag sticker (orange) -->
-            <g class="float f3" transform="translate(160 60)">
-              <path d="M24 30 C24 6, 72 6, 72 30" fill="none" stroke="#793400" stroke-width="6" stroke-linecap="round"/>
-              <rect x="0" y="28" width="96" height="92" rx="14" fill="#dd5b00"/>
-              <circle cx="30" cy="52" r="5" fill="#fff"/>
-              <circle cx="66" cy="52" r="5" fill="#fff"/>
+            <g class="float f2" transform="translate(300 290) rotate(-6)">
+              <rect width="150" height="78" rx="12" fill="#d6b6f6"/>
+              <text x="16" y="30" font-family="Inter" font-weight="700" font-size="13" fill="#391c57">EVENT ✓ 1x</text>
+              <rect x="16" y="42" width="110" height="7" rx="3.5" fill="#391c57" opacity=".5"/>
+              <rect x="16" y="56" width="74" height="7" rx="3.5" fill="#391c57" opacity=".35"/>
             </g>
-            <!-- plane sticker (sky) -->
-            <g class="float f2" transform="translate(372 46) rotate(18)">
-              <circle r="34" fill="#62aef0"/>
-              <path d="M-16 4 L18 -8 L6 18 L2 6 Z" fill="#fff"/>
+            <g class="float f2" transform="translate(430 60)">
+              <circle r="30" fill="#62aef0"/>
+              <text x="0" y="5" text-anchor="middle" font-family="Inter" font-weight="700" font-size="13" fill="#fff">UTM</text>
             </g>
-            <!-- check sticker (green) -->
-            <g class="float f1" transform="translate(410 190)">
+            <g class="float f1" transform="translate(440 200)">
               <circle r="22" fill="#1aae39"/>
               <path d="M-9 0 L-2 7 L10 -7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
             </g>
-            <!-- heart sticker (pink) -->
-            <g class="float f3" transform="translate(52 120)">
+            <g class="float f3" transform="translate(220 360)">
               <path d="M0 10 C0 -6, 22 -6, 22 10 C22 -6, 44 -6, 44 10 C44 28, 22 38, 22 44 C22 38, 0 28, 0 10Z" fill="#ff64c8"/>
             </g>
           </svg>
@@ -114,95 +109,94 @@
       </div>
     </section>
 
-    <!-- ============ 3. COMPANIES → 지원 국가 띠 ============ -->
-    <section class="strip" aria-label="지원 국가">
+    <!-- ============ STRIP: 검증 채널 ============ -->
+    <section class="strip" aria-label="검증 대상 채널">
       <div class="container strip__inner">
-        <p class="strip__label">전 세계 주요 쇼핑몰에서 이용할 수 있어요</p>
-        <!-- TODO(실제정보): 지원 국가/쇼핑몰 목록 -->
+        <p class="strip__label">대표 링크로 검증한 유입 채널</p>
         <ul class="strip__list">
-          <li>🇺🇸 미국</li>
-          <li>🇯🇵 일본</li>
-          <li>🇨🇳 중국</li>
-          <li>🇬🇧 영국</li>
-          <li>🇩🇪 독일</li>
-          <li>🇫🇷 프랑스</li>
-          <li>🇮🇹 이탈리아</li>
-          <li>🇦🇺 호주</li>
+          <li>Google 디스플레이</li>
+          <li>네이버 파워링크</li>
+          <li>네이버 파워콘텐츠</li>
+          <li>Instagram</li>
+          <li>네이버 블로그</li>
+          <li>지식인</li>
+          <li>YouTube</li>
         </ul>
       </div>
     </section>
 
-    <!-- ============ 4. PROBLEM ============ -->
+    <!-- ============ PROBLEM ============ -->
     <section class="section" id="problem">
       <div class="container">
         <div class="section__head reveal">
           <span class="eyebrow">PROBLEM</span>
-          <h2 class="h1">해외직구, 이런 게 막막하셨죠?</h2>
+          <h2 class="h1">기존 측정, 무엇이 문제였나</h2>
         </div>
         <div class="grid grid--3">
           <article class="card reveal">
-            <div class="card__icon tint-purple" aria-hidden="true">💳</div>
-            <h3 class="h3">결제가 안 돼요</h3>
-            <p>국내 카드는 거절되고, 현지 결제수단만 받는 사이트가 생각보다 많아요.</p>
-            <span class="tag">결제대행으로 해결</span>
+            <div class="card__icon tint-orange" aria-hidden="true">👆</div>
+            <h3 class="h3">클릭을 완료로 집계</h3>
+            <p>신청 버튼 클릭만으로 전환을 세서, 입력 중 이탈이나 저장 실패까지 성과로 잡히는 과대 집계가 있었어요.</p>
+            <span class="tag">접수 성공 기준으로 전환</span>
           </article>
           <article class="card reveal">
-            <div class="card__icon tint-teal" aria-hidden="true">📦</div>
-            <h3 class="h3">한국으로 안 보내줘요</h3>
-            <p>마음에 드는 상품을 찾았는데 “국내 배송 불가”. 해외 배송비는 상품값만큼 나오고요.</p>
-            <span class="tag">배송대행으로 해결</span>
+            <div class="card__icon tint-teal" aria-hidden="true">📱</div>
+            <h3 class="h3">기기별로 쪼개진 이벤트</h3>
+            <p>같은 신청인데 PC·모바일 이벤트 이름이 달라 중복되고, 서비스 단위로 합쳐 보기 어려웠어요.</p>
+            <span class="tag">서비스당 이벤트 1개로 통합</span>
           </article>
           <article class="card reveal">
-            <div class="card__icon tint-orange" aria-hidden="true">🛒</div>
-            <h3 class="h3">주문 자체가 번거로워요</h3>
-            <p>회원가입, 현지 주소, 외국어 문의까지. 하나 사려다 반나절이 지나가요.</p>
-            <span class="tag">구매대행 lite로 해결</span>
+            <div class="card__icon tint-purple" aria-hidden="true">🔗</div>
+            <h3 class="h3">유입과 성과가 끊김</h3>
+            <p>주요 이벤트는 쌓이는데 리드 보고서는 비어 있고, 채널마다 UTM 규칙이 달라 어디서 온 신청인지 판단하기 어려웠어요.</p>
+            <span class="tag">표준 UTM + 종단 검증</span>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ 5. SOLUTION → 서비스 3종 요약 ============ -->
+    <!-- ============ SOLUTION ============ -->
     <section class="section section--white" id="services">
       <div class="container">
         <div class="split reveal">
           <div class="split__media" aria-hidden="true">
             <div class="stack">
-              <div class="stack__row"><span class="dot dot--orange"></span>구매대행 lite<span class="stack__step">주문</span></div>
-              <div class="stack__row"><span class="dot dot--purple"></span>결제대행<span class="stack__step">결제</span></div>
-              <div class="stack__row"><span class="dot dot--teal"></span>배송대행<span class="stack__step">배송</span></div>
-              <div class="stack__done">✓ 집 앞까지 도착</div>
+              <div class="stack__row"><span class="dot dot--orange"></span>표준 UTM 링크로 유입<span class="stack__step">1</span></div>
+              <div class="stack__row"><span class="dot dot--teal"></span>서비스 신청 접수 성공<span class="stack__step">2</span></div>
+              <div class="stack__row"><span class="dot dot--purple"></span>GTM 완료 태그 1회 실행<span class="stack__step">3</span></div>
+              <div class="stack__row"><span class="dot dot--sky"></span>GA4 실시간 이벤트 수신<span class="stack__step">4</span></div>
+              <div class="stack__done">✓ 같은 세션에서 전 구간 연결</div>
             </div>
           </div>
           <div class="split__copy">
-            <span class="eyebrow">SOLUTION</span>
-            <h2 class="h1">필요한 만큼만 골라 쓰는<br />해외쇼핑 대행</h2>
-            <p class="lead">세 가지 서비스는 따로 써도, 함께 써도 됩니다. 막힌 단계만 셀레디에 맡기세요.</p>
+            <span class="eyebrow">APPROACH</span>
+            <h2 class="h1">세 가지 기준으로<br />다시 세운 전환 추적</h2>
+            <p class="lead">무엇을 전환으로 볼지, 어디서 왔는지 어떻게 남길지, 태그가 정확히 한 번 실행되는지. 세 축을 함께 정리했습니다.</p>
           </div>
         </div>
 
         <div class="grid grid--3 services">
-          <a href="#buy" class="svc reveal">
+          <a href="#conversion" class="svc reveal">
             <div class="svc__band band-orange"><span>01</span></div>
             <div class="svc__body">
-              <h3 class="h3">구매대행 lite</h3>
-              <p>링크만 보내면 주문은 저희가. 가벼운 수수료로 대신 사드려요.</p>
+              <h3 class="h3">신청 완료 이벤트</h3>
+              <p>서비스 5종 모두 실제 접수 성공 시점에 기기 구분 없는 단일 이벤트를 보냅니다.</p>
               <span class="svc__more">자세히 보기 →</span>
             </div>
           </a>
-          <a href="#ship" class="svc reveal">
+          <a href="#utm" class="svc reveal">
             <div class="svc__band band-teal"><span>02</span></div>
             <div class="svc__body">
-              <h3 class="h3">배송대행</h3>
-              <p>현지 창고 주소로 받아 합배송·재포장 후 한국까지 안전하게.</p>
+              <h3 class="h3">유입 채널 · UTM 기준</h3>
+              <p>직접 배포하는 링크에만 표준 UTM을 붙이고, 자동 유입은 원본값을 지킵니다.</p>
               <span class="svc__more">자세히 보기 →</span>
             </div>
           </a>
-          <a href="#pay" class="svc reveal">
+          <a href="#tags" class="svc reveal">
             <div class="svc__band band-purple"><span>03</span></div>
             <div class="svc__body">
-              <h3 class="h3">결제대행</h3>
-              <p>해외 카드·현지 결제수단이 필요한 곳도 셀레디가 대신 결제.</p>
+              <h3 class="h3">GTM 태그 정리</h3>
+              <p>종료 서비스·레거시 태그를 걷어내고, 남길 태그는 트리거와 실행 횟수를 재점검합니다.</p>
               <span class="svc__more">자세히 보기 →</span>
             </div>
           </a>
@@ -210,279 +204,328 @@
       </div>
     </section>
 
-    <!-- ============ 6. FEATURES — 서비스 상세 ×3 ============ -->
-    <section class="section" id="buy">
+    <!-- ============ FEATURE 1: 신청 완료 이벤트 ============ -->
+    <section class="section" id="conversion">
       <div class="container feature reveal">
         <div class="feature__art art-orange" aria-hidden="true">
           <div class="mock">
             <div class="mock__bar"><i></i><i></i><i></i></div>
-            <div class="mock__field">https://shop.example.com/item/1234</div>
-            <div class="mock__btn">링크로 주문 요청</div>
-            <div class="mock__line"></div><div class="mock__line short"></div>
+            <p class="mock__title">서비스별 신청 완료 이벤트</p>
+            <ul class="evt">
+              <li><span>구매대행 Pro</span><code>purchase_application_complete</code><em class="st st--ok">완료</em></li>
+              <li><span>구매대행 Lite</span><code>purchase_lite_application_complete</code><em class="st st--ok">완료</em></li>
+              <li><span>단가조사</span><code>unitprice_application_complete</code><em class="st st--ok">완료</em></li>
+              <li><span>배송대행</span><code>transport_application_complete</code><em class="st st--ok">완료</em></li>
+              <li><span>시장조사단</span><code>marketresearch_application_complete</code><em class="st st--ok">완료</em></li>
+              <li><span>회원가입·로그인</span><code>sign_up · login(method)</code><em class="st st--wip">확인 중</em></li>
+            </ul>
           </div>
         </div>
         <div class="feature__copy">
-          <span class="pill-label"><span class="dot dot--orange"></span>구매대행 lite</span>
-          <h2 class="h1">링크 하나로 끝나는 해외 주문</h2>
-          <p class="lead">회원가입도, 외국어 문의도 필요 없어요. 상품 링크와 옵션만 알려주시면 셀레디가 대신 주문합니다.</p>
+          <span class="pill-label"><span class="dot dot--orange"></span>신청 완료 이벤트</span>
+          <h2 class="h1">버튼 클릭이 아니라<br />“접수 성공”을 셉니다</h2>
+          <p class="lead">서비스 5종 모두 실제 신청서가 저장되고 신청번호가 생긴 시점을 전환으로 정의했어요. 테스트 신청마다 어드민 접수, GTM 태그 실행, GA4 수신을 1:1로 대조했습니다.</p>
           <ul class="checks">
-            <li>상품 링크·옵션만 입력하면 주문 대행</li>
-            <li>꼭 필요한 것만 담은 lite 요금제로 수수료 부담 ↓</li>
-            <li>현지 입고 시 기본 검수 및 사진 제공</li>
+            <li>서비스당 완료 이벤트 1개 — PC·모바일은 이벤트명이 아닌 GA4 기기 카테고리로 분석</li>
+            <li>어드민 신청 1건 = GTM 완료 태그 1회 = GA4 이벤트 1건 대조</li>
+            <li>구매대행 Pro와 Lite 이벤트가 섞이지 않도록 정상 분리 확인</li>
+            <li>완료 화면이 같은 페이지 팝업인 경우, 완료 요소 노출 시점을 성공 기준으로 사용</li>
           </ul>
-          <a href="#cta" class="btn btn--utility">구매대행 신청하기</a>
         </div>
       </div>
     </section>
 
-    <section class="section section--white" id="ship">
+    <!-- ============ FEATURE 2: UTM ============ -->
+    <section class="section section--white" id="utm">
       <div class="container feature feature--reverse reveal">
         <div class="feature__art art-teal" aria-hidden="true">
           <div class="mock">
             <div class="mock__bar"><i></i><i></i><i></i></div>
-            <div class="track">
-              <div class="track__step is-done"><b></b>현지 창고 입고</div>
-              <div class="track__step is-done"><b></b>합배송 · 재포장</div>
-              <div class="track__step is-now"><b></b>항공 운송 중</div>
-              <div class="track__step"><b></b>통관 · 국내 배송</div>
-            </div>
+            <p class="mock__title">유입 유형별 UTM 적용</p>
+            <ul class="evt evt--utm">
+              <li><span>Direct</span><code>(direct) / (none)</code><em class="st st--off">사용 안 함</em></li>
+              <li><span>Google Ads</span><code>google / cpc · gclid</code><em class="st st--auto">자동 태깅</em></li>
+              <li><span>네이버 검색광고</span><code>naver / cpc</code><em class="st st--ok">직접 적용</em></li>
+              <li><span>자연검색 · AI</span><code>organic · referral</code><em class="st st--off">사용 안 함</em></li>
+              <li><span>블로그 · 지식인</span><code>naver / blog · kin</code><em class="st st--ok">직접 적용</em></li>
+              <li><span>SNS</span><code>instagram · kakao / social</code><em class="st st--ok">직접 적용</em></li>
+            </ul>
           </div>
         </div>
         <div class="feature__copy">
-          <span class="pill-label"><span class="dot dot--teal"></span>배송대행</span>
-          <h2 class="h1">한국 배송이 안 되는 곳도,<br />문 앞까지</h2>
-          <p class="lead">셀레디 현지 창고 주소로 주문하세요. 여러 쇼핑몰 상품을 모아 한 번에 보내드려요.</p>
+          <span class="pill-label"><span class="dot dot--teal"></span>유입 채널 · UTM 기준</span>
+          <h2 class="h1">우리가 배포하는 링크에만,<br />같은 규칙으로</h2>
+          <p class="lead">블로그·지식인·SNS·광고처럼 직접 배포하는 홈페이지 링크에는 표준 UTM을 붙이고, 자연검색·AI 추천·외부 referral은 자동 수집값을 그대로 둡니다.</p>
           <ul class="checks">
-            <li>국가별 현지 창고 주소 무료 제공</li>
-            <li>합배송 · 재포장으로 부피와 배송비 절약</li>
-            <li>입고부터 도착까지 실시간 배송 추적</li>
+            <li>이미 쌓인 source/medium은 이름을 바꾸지 않고 분석 그룹으로 묶기</li>
+            <li>광고는 자동 태깅 여부부터 확인 (Google은 gclid 우선)</li>
+            <li>프로필 · 게시물 · 숏폼 등 노출 위치까지 utm_content로 구분</li>
+            <li>첫 사용자보다 세션 기준으로, 세션 수보다 참여·신청 이벤트까지 함께 확인</li>
           </ul>
-          <a href="#cta" class="btn btn--utility">배송대행 신청하기</a>
+          <a href="#builder" class="btn btn--utility">UTM 링크 만들기</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="pay">
+    <!-- ============ FEATURE 3: GTM 태그 ============ -->
+    <section class="section" id="tags">
       <div class="container feature reveal">
         <div class="feature__art art-purple" aria-hidden="true">
           <div class="mock">
             <div class="mock__bar"><i></i><i></i><i></i></div>
-            <div class="receipt">
-              <div><span>상품 금액</span><span>$128.00</span></div>
-              <!-- TODO(실제정보): 예시 환율/수수료 -->
-              <div><span>적용 환율</span><span>₩1,380</span></div>
-              <div><span>결제대행 수수료</span><span>₩5,300</span></div>
-              <div class="receipt__total"><span>최종 결제</span><span>₩181,940</span></div>
-            </div>
+            <p class="mock__title">GTM 태그 정리 현황</p>
+            <ul class="evt">
+              <li><span>종료 서비스 태그</span><code>강의·컨설팅 · MD픽</code><em class="st st--del">삭제</em></li>
+              <li><span>기기별 레거시 태그</span><code>모바일 전용 GA4 태그</code><em class="st st--del">삭제</em></li>
+              <li><span>미운영 광고 픽셀</span><code>카카오 전환 픽셀</code><em class="st st--del">삭제</em></li>
+              <li><span>상담 버튼 클릭</span><code>채널톡 트리거 선택자</code><em class="st st--fix">수정</em></li>
+              <li><span>신청 시도 태그</span><code>click → 완료 이벤트로 대체</code><em class="st st--fix">정리</em></li>
+              <li><span>회원가입 성공</span><code>dataLayer 성공 신호 필요</code><em class="st st--wip">개발 연동</em></li>
+            </ul>
           </div>
         </div>
         <div class="feature__copy">
-          <span class="pill-label"><span class="dot dot--purple"></span>결제대행</span>
-          <h2 class="h1">카드가 막혀도<br />결제는 막히지 않게</h2>
-          <p class="lead">해외 카드나 현지 결제수단만 받는 사이트도 걱정 마세요. 원화로 결제하면 셀레디가 대신 결제합니다.</p>
+          <span class="pill-label"><span class="dot dot--purple"></span>GTM 태그 정리</span>
+          <h2 class="h1">필요한 태그만,<br />정확히 한 번</h2>
+          <p class="lead">운영이 끝난 서비스와 레거시 태그는 걷어내고, 남은 태그는 트리거 조건·중복 실행·GA4 전송 여부를 하나씩 확인해 정상 / 수정 / 중단으로 분류합니다.</p>
           <ul class="checks">
-            <li>국내 카드 거절 사이트 · 현지 결제수단 대행</li>
-            <li>적용 환율과 수수료를 결제 전에 투명하게 공개</li>
-            <li>결제 영수증 및 내역 제공</li>
+            <li>종료 서비스 태그는 신규 수집만 중지하고 GA4 과거 이력은 보존</li>
+            <li>상담 버튼처럼 화면 구조가 바뀐 요소는 실제 클릭으로 트리거 재검증</li>
+            <li>회원가입·로그인 성공은 서버 성공 응답 직후 dataLayer 신호로 판정</li>
           </ul>
-          <a href="#cta" class="btn btn--utility">결제대행 신청하기</a>
         </div>
       </div>
     </section>
 
-    <!-- ============ 7. HOW IT WORKS ============ -->
-    <section class="section section--white" id="how">
+    <!-- ============ FLOW ============ -->
+    <section class="section section--white" id="flow">
       <div class="container">
         <div class="section__head reveal">
-          <span class="eyebrow">HOW IT WORKS</span>
-          <h2 class="h1">딱 세 단계면 충분해요</h2>
+          <span class="eyebrow">TEST FLOW</span>
+          <h2 class="h1">유입 → 신청 완료 테스트, 이렇게 합니다</h2>
+          <p class="lead">채널별 UTM 유입부터 GA4 실시간 확인까지 같은 세션 안에서 검증하고, 결과는 진단 기록에 남깁니다.</p>
         </div>
-        <ol class="steps">
+        <ol class="steps steps--4">
           <li class="step reveal">
             <span class="step__num">1</span>
-            <h3 class="h3">신청 · 링크 접수</h3>
-            <p>원하는 서비스를 고르고 상품 링크나 주문 정보를 보내주세요.</p>
+            <h3 class="h3">테스트 링크 준비</h3>
+            <p>채널·소재·랜딩을 골라 utm_content가 고유한 테스트 링크를 만듭니다.</p>
           </li>
           <li class="step reveal">
             <span class="step__num">2</span>
-            <h3 class="h3">견적 확인 · 결제</h3>
-            <p>수수료와 예상 배송비가 담긴 견적을 확인하고 원화로 결제해요.</p>
+            <h3 class="h3">Tag Assistant 연결</h3>
+            <p>최초 page_view의 Page URL에 UTM이 모두 남는지, 기본 태그가 1회 실행되는지 확인합니다.</p>
           </li>
           <li class="step reveal">
             <span class="step__num">3</span>
-            <h3 class="h3">처리 · 국내 도착</h3>
-            <p>현지에서 구매·결제·배송을 처리하고, 집 앞까지 보내드려요.</p>
+            <h3 class="h3">같은 세션에서 신청</h3>
+            <p>서비스를 실제로 신청하고 완료 화면과 어드민 접수를 확인합니다.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">4</span>
+            <h3 class="h3">태그 · GA4 대조</h3>
+            <p>완료 태그 1회 실행과 GA4 실시간 이벤트·유입값을 대조하고 기록합니다.</p>
           </li>
         </ol>
+
+        <div class="fail reveal">
+          <h3 class="h3">실패 지점별 조치</h3>
+          <div class="fail__grid">
+            <div><b>UTM 미표시</b><p>원본 링크·리디렉션·단축 URL 점검</p></div>
+            <div><b>page_view 미실행</b><p>컨테이너·동의 배너·트리거 점검</p></div>
+            <div><b>완료 태그 미실행</b><p>완료 화면 조건·referrer·트리거 점검</p></div>
+            <div><b>GA4 미표시</b><p>측정 ID·전송 지연·필터 점검</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ 8. TESTIMONIAL ============ -->
-    <section class="section" id="reviews">
+    <!-- ============ STATUS (carousel) ============ -->
+    <section class="section" id="status">
       <div class="container">
         <div class="section__head section__head--row reveal">
           <div>
-            <span class="eyebrow">REVIEWS</span>
-            <h2 class="h1">먼저 써본 분들의 이야기</h2>
+            <span class="eyebrow">CHANNEL STATUS</span>
+            <h2 class="h1">채널별 대표 경로 검증 현황</h2>
           </div>
           <div class="carousel__ctrl">
-            <button class="icon-btn" id="revPrev" aria-label="이전 후기">←</button>
-            <button class="icon-btn" id="revNext" aria-label="다음 후기">→</button>
+            <button class="icon-btn" id="revPrev" aria-label="이전">←</button>
+            <button class="icon-btn" id="revNext" aria-label="다음">→</button>
           </div>
         </div>
-        <!-- TODO(실제정보): 실제 고객 후기로 교체 -->
         <div class="carousel" id="reviewTrack">
           <figure class="review">
-            <div class="stars" aria-label="별점 5점">★★★★★</div>
-            <blockquote>“일본 한정판 굿즈를 링크만 보내서 받았어요. 회원가입도 안 했는데 일주일 만에 도착!”</blockquote>
-            <figcaption><span class="avatar a-pink">김</span><div><b>김O연</b><small>구매대행 lite 이용</small></div></figcaption>
+            <em class="st st--ok">완료</em>
+            <blockquote><b>Google 디스플레이</b><br />UTM 유입 → 구매대행 Pro 신청 완료까지 연결 확인.</blockquote>
+            <figcaption><span class="avatar a-sky">G</span><div><b>광고 유입</b><small>실제 광고 클릭 자동 태깅값은 운영 데이터로 별도 대조</small></div></figcaption>
           </figure>
           <figure class="review">
-            <div class="stars" aria-label="별점 5점">★★★★★</div>
-            <blockquote>“미국 쇼핑몰 세 곳 주문을 합배송했더니 배송비가 절반 가까이 줄었어요.”</blockquote>
-            <figcaption><span class="avatar a-teal">박</span><div><b>박O준</b><small>배송대행 이용</small></div></figcaption>
+            <em class="st st--ok">완료</em>
+            <blockquote><b>네이버 파워링크</b><br />최초 page_view에서 UTM 전체 유지 → 신청 완료 → 완료 태그 1회 → GA4 수신.</blockquote>
+            <figcaption><span class="avatar a-teal">N</span><div><b>검색광고</b><small>운영 클릭의 키워드 치환값은 추후 확인</small></div></figcaption>
           </figure>
           <figure class="review">
-            <div class="stars" aria-label="별점 5점">★★★★★</div>
-            <blockquote>“계속 카드 거절되던 유럽 사이트, 결제대행으로 바로 해결. 환율도 미리 보여줘서 좋았어요.”</blockquote>
-            <figcaption><span class="avatar a-purple">이</span><div><b>이O희</b><small>결제대행 이용</small></div></figcaption>
+            <em class="st st--ok">완료</em>
+            <blockquote><b>네이버 파워콘텐츠</b><br />블로그 하단 홈페이지 CTA 링크를 수정하고 신청 완료까지 종단 검증.</blockquote>
+            <figcaption><span class="avatar a-orange">P</span><div><b>광고 · 콘텐츠 연결</b><small>수정한 링크 유지</small></div></figcaption>
           </figure>
           <figure class="review">
-            <div class="stars" aria-label="별점 5점">★★★★★</div>
-            <blockquote>“검수 사진을 보내줘서 안심됐어요. 문의 답변도 빨라요.”</blockquote>
-            <figcaption><span class="avatar a-orange">최</span><div><b>최O우</b><small>구매대행 lite 이용</small></div></figcaption>
+            <em class="st st--ok">완료</em>
+            <blockquote><b>Instagram 숏폼</b><br />콘텐츠 UTM 링크로 접속 → 구매대행 Pro 신청 완료 → GA4 실시간 확인.</blockquote>
+            <figcaption><span class="avatar a-pink">I</span><div><b>SNS 유입</b><small>콘텐츠 활동 로그 규칙 유지</small></div></figcaption>
+          </figure>
+          <figure class="review">
+            <em class="st st--wip">진행 예정</em>
+            <blockquote><b>블로그 · 지식인 · YouTube</b><br />남은 대표 링크도 채널별 1건 이상 검증 기록을 남길 예정.</blockquote>
+            <figcaption><span class="avatar a-purple">+</span><div><b>콘텐츠 유입</b><small>대표 링크 순차 테스트</small></div></figcaption>
+          </figure>
+          <figure class="review">
+            <em class="st st--off">보류</em>
+            <blockquote><b>Google 검색광고</b><br />캠페인 일시중지로 테스트 제외. 재개 후 대표 1건 검증.</blockquote>
+            <figcaption><span class="avatar a-sky">G</span><div><b>검색광고</b><small>재개 시 실제 클릭 검증</small></div></figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- ============ 9. PRICING ============ -->
-    <section class="section section--white" id="pricing">
+    <!-- ============ TASKS ============ -->
+    <section class="section section--white" id="tasks">
       <div class="container">
         <div class="section__head reveal">
-          <span class="eyebrow">PRICING</span>
-          <h2 class="h1">숨은 비용 없는 요금</h2>
-          <p class="lead">아래 금액은 예시이며, 정확한 금액은 견적에서 확인할 수 있어요.</p>
+          <span class="eyebrow">NEXT</span>
+          <h2 class="h1">지금 남은 과제</h2>
+          <p class="lead">서비스 신청 완료 이벤트는 모두 검증을 마쳤고, 이제 유입 연결과 기존 태그 품질을 다집니다.</p>
         </div>
-        <!-- TODO(실제정보): 실제 요금 -->
         <div class="grid grid--3 plans">
           <article class="plan reveal">
-            <span class="pill-label"><span class="dot dot--orange"></span>구매대행 lite</span>
-            <p class="plan__price"><b>5%</b><span>상품가 기준 수수료</span></p>
+            <span class="pill-label"><span class="dot dot--orange"></span>과제 1</span>
+            <p class="plan__price"><b>링크 → 전환</b><span>추적 링크 → GA4 행동·전환 검증</span></p>
             <ul class="checks checks--sm">
-              <li>링크 주문 대행</li>
-              <li>기본 검수 · 사진 1장</li>
-              <li>1:1 채팅 문의</li>
+              <li>source·medium·campaign·content 유지</li>
+              <li>page_view → 주요 클릭 → 가입·신청까지 같은 경로</li>
+              <li>채널별 대표 링크 1건 이상 기록</li>
             </ul>
-            <a href="#cta" class="btn btn--utility btn--block">견적 받기</a>
+            <em class="st st--wip">진행 중</em>
           </article>
           <article class="plan plan--featured reveal">
-            <span class="plan__badge">가장 많이 써요</span>
-            <span class="pill-label"><span class="dot dot--teal"></span>배송대행</span>
-            <p class="plan__price"><b>₩8,900~</b><span>0.5kg 기준 배송비</span></p>
+            <span class="plan__badge">우선</span>
+            <span class="pill-label"><span class="dot dot--teal"></span>과제 2</span>
+            <p class="plan__price"><b>태그 전수 점검</b><span>기존 GTM 태그 재점검</span></p>
             <ul class="checks checks--sm">
-              <li>현지 창고 주소 무료</li>
-              <li>합배송 · 재포장</li>
-              <li>실시간 배송 추적</li>
+              <li>회원가입·로그인 → 채널톡 → 서비스 버튼 → 콘텐츠·스크롤 순서</li>
+              <li>중복 발행 · 미발행 · 잘못된 트리거 제거</li>
+              <li>주요 이벤트 지정 여부까지 정리</li>
             </ul>
-            <a href="#cta" class="btn btn--primary btn--block">견적 받기</a>
+            <em class="st st--wip">진행 중</em>
           </article>
           <article class="plan reveal">
-            <span class="pill-label"><span class="dot dot--purple"></span>결제대행</span>
-            <p class="plan__price"><b>4%</b><span>결제 금액 기준 수수료</span></p>
+            <span class="pill-label"><span class="dot dot--purple"></span>후속</span>
+            <p class="plan__price"><b>리드 연결</b><span>주요 이벤트 ↔ 리드 보고서</span></p>
             <ul class="checks checks--sm">
-              <li>현지 결제수단 대행</li>
-              <li>환율 · 수수료 사전 공개</li>
-              <li>결제 영수증 제공</li>
+              <li>신청 완료 이벤트를 리드 획득 기준과 연결 검토</li>
+              <li>24시간 후 표준 보고서 누적 대조</li>
+              <li>운영 중 서비스별 정기 표본 검증</li>
             </ul>
-            <a href="#cta" class="btn btn--utility btn--block">견적 받기</a>
+            <em class="st st--off">확인 필요</em>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ 10. FAQ (Objection handling) ============ -->
+    <!-- ============ FAQ: 운영 원칙 ============ -->
     <section class="section" id="faq">
       <div class="container container--narrow">
         <div class="section__head reveal">
-          <span class="eyebrow">FAQ</span>
-          <h2 class="h1">자주 묻는 질문</h2>
+          <span class="eyebrow">PRINCIPLES</span>
+          <h2 class="h1">운영 원칙, 이렇게 정했어요</h2>
         </div>
         <div class="faq reveal">
           <details>
-            <summary>관부가세는 어떻게 되나요?</summary>
-            <div class="faq__a"><p>면세 한도를 넘는 경우 관부가세가 발생할 수 있어요. 견적 단계에서 예상 세금을 함께 안내해 드립니다.</p></div>
+            <summary>왜 PC·모바일 이벤트를 나누지 않나요?</summary>
+            <div class="faq__a"><p>같은 행동은 하나의 중립 이벤트로 관리하고, 기기별 성과는 GA4 device category로 봅니다. 이벤트를 나누면 이름이 중복되고 서비스 단위 합계가 어려워져요.</p></div>
           </details>
           <details>
-            <summary>배송 중 파손되거나 분실되면요?</summary>
-            <div class="faq__a"><p>출고 전 재포장으로 파손을 줄이고, 운송 중 사고는 보상 규정에 따라 처리해 드려요.</p></div>
+            <summary>버튼 클릭은 왜 전환으로 보지 않나요?</summary>
+            <div class="faq__a"><p>클릭 뒤에도 입력 중 이탈이나 저장 실패가 생길 수 있어요. 신청번호가 생기는 접수 성공 시점만 전환으로 세고, 클릭은 행동 지표로 따로 둡니다.</p></div>
           </details>
           <details>
-            <summary>도착까지 얼마나 걸리나요?</summary>
-            <div class="faq__a"><p>국가와 쇼핑몰에 따라 다르지만, 현지 창고 입고 후 보통 5~10일 내외로 받아보실 수 있어요.</p></div>
+            <summary>자연검색이나 AI 유입에는 왜 UTM을 붙이지 않나요?</summary>
+            <div class="faq__a"><p>자동 수집되는 source/medium이 정확한 원본값이에요. 임의로 UTM을 붙이면 오히려 채널 분류가 흐려지니, 원본은 유지하고 분석 그룹으로만 묶습니다.</p></div>
           </details>
           <details>
-            <summary>세 서비스를 같이 써도 되나요?</summary>
-            <div class="faq__a"><p>물론이에요. 예를 들어 결제대행 + 배송대행처럼 필요한 단계만 조합해서 신청할 수 있어요.</p></div>
+            <summary>로고를 누르면 주소창의 UTM이 사라지는데 괜찮나요?</summary>
+            <div class="faq__a"><p>괜찮아요. 최초 page_view에서 이미 유입값이 수집된 뒤의 내부 이동이라 세션의 유입 정보는 유지됩니다.</p></div>
           </details>
           <details>
-            <summary>주문을 취소하거나 환불할 수 있나요?</summary>
-            <div class="faq__a"><p>현지 주문 전이라면 전액 환불돼요. 주문 이후에는 쇼핑몰의 취소·반품 정책을 따릅니다.</p></div>
+            <summary>회원가입 성공은 왜 GTM만으로 판정할 수 없나요?</summary>
+            <div class="faq__a"><p>가입 성공을 구분할 고유 주소나 화면 신호가 없어서, 폼 제출은 ‘가입 시도’로 분류했어요. 성공은 서버 응답 직후 dataLayer 신호를 받도록 개발 연동이 필요합니다.</p></div>
           </details>
           <details>
-            <summary>구매가 금지된 품목도 있나요?</summary>
-            <div class="faq__a"><p>국내 반입 금지·제한 품목은 대행이 어려워요. 신청 시 확인해 드리니 편하게 문의하세요.</p></div>
+            <summary>성과는 무엇을 기준으로 보나요?</summary>
+            <div class="faq__a"><p>세션 수만 보지 않고 참여 세션·평균 참여시간·서비스 신청 주요 이벤트를 함께 보고, 신청은 어드민 접수와 대조합니다.</p></div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- ============ 11. FINAL CTA (night band) ============ -->
-    <section class="night" id="cta">
+    <!-- ============ CTA: UTM 링크 생성기 ============ -->
+    <section class="night" id="builder">
       <div class="night__stars" aria-hidden="true">
         <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
         <span class="star s4"></span><span class="star s5"></span><span class="star s6"></span>
-        <span class="sticker st1">📦</span><span class="sticker st2">💳</span><span class="sticker st3">🛍️</span>
+        <span class="sticker st1">🔗</span><span class="sticker st2">📊</span><span class="sticker st3">✅</span>
       </div>
       <div class="container night__inner reveal">
-        <h2 class="display display--sm">원하는 해외 상품,<br />링크만 보내주세요</h2>
-        <p class="lead">영업일 기준 1일 이내에 무료 견적을 보내드려요.</p>
-        <form class="cta-form" id="ctaForm" novalidate>
-          <label class="sr-only" for="ctaLink">상품 링크</label>
-          <input id="ctaLink" type="url" placeholder="https://상품-링크를-붙여넣어-주세요" required />
-          <label class="sr-only" for="ctaEmail">이메일</label>
-          <input id="ctaEmail" type="email" placeholder="견적 받을 이메일" required />
-          <button type="submit" class="btn btn--primary">무료 견적 받기</button>
+        <h2 class="display display--sm">새 링크를 배포하기 전,<br />표준 UTM부터</h2>
+        <p class="lead">채널을 고르면 채널·UTM 기준에 맞는 source·medium이 자동으로 들어가요.</p>
+        <form class="builder" id="utmForm" novalidate>
+          <div class="builder__grid">
+            <label>채널 · 콘텐츠 유형
+              <select id="utmChannel"></select>
+            </label>
+            <label>랜딩 URL
+              <input id="utmBase" type="url" placeholder="https://www.example.com/" required />
+            </label>
+            <label>캠페인 기준월 (YYYYMM)
+              <input id="utmMonth" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="202611" required />
+            </label>
+            <label>콘텐츠 구분 (선택)
+              <input id="utmContent" type="text" placeholder="예: 20261120_home" />
+            </label>
+          </div>
+          <div class="builder__out">
+            <output id="utmOut" aria-live="polite">채널과 랜딩 URL, 기준월을 입력하면 여기에 링크가 만들어져요.</output>
+            <button type="button" class="btn btn--primary" id="utmCopy">링크 복사</button>
+          </div>
         </form>
         <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
       </div>
     </section>
   </main>
 
-  <!-- ============ 12. FOOTER ============ -->
+  <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <a href="#top" class="logo"><span class="logo__mark" aria-hidden="true">S</span><span class="logo__text">Seledi</span></a>
-        <p>사고, 보내고, 결제까지.<br />해외쇼핑 대행 셀레디</p>
+        <a href="#top" class="logo"><span class="logo__mark" aria-hidden="true">G</span><span class="logo__text">GA4 Work Hub</span></a>
+        <p>유입부터 신청 완료까지,<br />한 흐름으로 검증하는 GA4 업무 허브</p>
       </div>
       <div class="footer__col">
-        <h4>서비스</h4>
-        <a href="#buy">구매대행 lite</a><a href="#ship">배송대행</a><a href="#pay">결제대행</a><a href="#pricing">요금</a>
+        <h4>검증</h4>
+        <a href="#conversion">신청 완료 이벤트</a><a href="#status">채널별 현황</a><a href="#flow">테스트 흐름</a>
       </div>
       <div class="footer__col">
-        <h4>고객지원</h4>
-        <a href="#faq">자주 묻는 질문</a><a href="#">1:1 문의</a><a href="#">공지사항</a><a href="#">이용 가이드</a>
+        <h4>기준</h4>
+        <a href="#utm">유입 채널 · UTM</a><a href="#tags">GTM 태그 정리</a><a href="#faq">운영 원칙</a>
       </div>
       <div class="footer__col">
-        <h4>회사</h4>
-        <a href="#">회사 소개</a><a href="#">이용약관</a><a href="#">개인정보처리방침</a>
+        <h4>도구</h4>
+        <a href="#builder">UTM 링크 생성기</a><a href="#tasks">남은 과제</a>
       </div>
     </div>
     <div class="container footer__bottom">
-      <!-- TODO(실제정보): 사업자 정보 -->
-      <p>상호 셀레디 · 대표 OOO · 사업자등록번호 000-00-00000 · 통신판매업 0000-서울-0000<br />고객센터 0000-0000 (평일 10:00–18:00)</p>
-      <p>© 2026 Seledi. All rights reserved.</p>
+      <p>기준일 2026-11-20 · 공개용으로 세부 수치와 내부 기록은 제외했습니다.<br />Google Analytics·Tag Manager는 Google LLC의 상표입니다.</p>
+      <p>© 2026 GA4 Work Hub</p>
     </div>
   </footer>
 

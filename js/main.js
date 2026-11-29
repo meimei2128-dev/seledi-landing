@@ -63,35 +63,79 @@
     toastTimer = setTimeout(() => toast.classList.remove('is-show'), 3200);
   };
 
-  /* CTA form (local demo: no server) */
-  const form = document.getElementById('ctaForm');
+  /* UTM link builder — values from the "채널·UTM 기준" table */
+  const CHANNELS = [
+    ['블로그 · 게시글', 'naver', 'blog', 'blog', 'blog_post'],
+    ['지식인 · 답글', 'naver', 'kin', 'kin', 'kin_reply'],
+    ['파워콘텐츠 · 게시글', 'naver', 'pwrconts', 'powercontent', 'powercontent_post'],
+    ['인스타그램 · 숏폼', 'instagram', 'social', 'instagram', 'instagram_shortform'],
+    ['인스타그램 · 게시글', 'instagram', 'social', 'instagram', 'instagram_post'],
+    ['인스타그램 · 스토리', 'instagram', 'social', 'instagram', 'instagram_story'],
+    ['유튜브 · 롱폼', 'youtube', 'video', 'youtube', 'youtube_longform'],
+    ['유튜브 · 숏폼', 'youtube', 'video', 'youtube', 'youtube_shortform'],
+    ['틱톡 · 숏폼', 'tiktok', 'social', 'tiktok', 'tiktok_shortform'],
+    ['페이스북 · 게시글', 'facebook', 'social', 'facebook', 'facebook_post'],
+    ['페이스북 · 숏폼', 'facebook', 'social', 'facebook', 'facebook_shortform'],
+    ['페이스북 · 스토리', 'facebook', 'social', 'facebook', 'facebook_story'],
+    ['카카오 · 게시글', 'kakao', 'social', 'kakao', 'kakao_post'],
+    ['스레드 · 게시글', 'threads', 'social', 'threads', 'threads_post'],
+    ['스레드 · 숏폼', 'threads', 'social', 'threads', 'threads_shortform'],
+    ['노션 · 게시글', 'notion', 'content', 'notion', 'notion_post'],
+    ['문자 (SMS·LMS·MMS)', 'sms', 'sms', 'sms', 'sms_message'],
+  ];
+  const sel = document.getElementById('utmChannel');
+  const base = document.getElementById('utmBase');
+  const month = document.getElementById('utmMonth');
+  const content = document.getElementById('utmContent');
+  const out = document.getElementById('utmOut');
+  const copyBtn = document.getElementById('utmCopy');
   const msg = document.getElementById('formMsg');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const fields = [...form.querySelectorAll('input')];
-    let firstInvalid = null;
-    fields.forEach((f) => {
-      const ok = f.value.trim() !== '' && f.checkValidity();
-      f.classList.toggle('is-invalid', !ok);
-      f.setAttribute('aria-invalid', String(!ok));
-      if (!ok && !firstInvalid) firstInvalid = f;
-    });
-    if (firstInvalid) {
-      msg.textContent = firstInvalid.type === 'url'
-        ? '올바른 상품 링크(https://…)를 입력해 주세요.'
-        : '올바른 이메일 주소를 입력해 주세요.';
-      firstInvalid.focus();
+  const EMPTY = out.textContent;
+  const now = new Date();
+  month.value = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}`;
+  CHANNELS.forEach(([label], i) => sel.add(new Option(label, String(i))));
+
+  const slug = (s) => s.trim().toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_\-가-힣]/g, '');
+  const build = () => {
+    const [, source, medium, prefix, contentBase] = CHANNELS[Number(sel.value)];
+    let url;
+    try { url = new URL(base.value.trim()); } catch { url = null; }
+    const okBase = !!url && /^https?:$/.test(url.protocol);
+    const okMonth = /^\d{6}$/.test(month.value.trim());
+    base.classList.toggle('is-invalid', base.value.trim() !== '' && !okBase);
+    month.classList.toggle('is-invalid', !okMonth);
+    if (!okBase || !okMonth) {
+      out.textContent = EMPTY; out.classList.add('is-empty');
+      return null;
+    }
+    const extra = slug(content.value);
+    url.searchParams.set('utm_source', source);
+    url.searchParams.set('utm_medium', medium);
+    url.searchParams.set('utm_campaign', `${prefix}_${month.value.trim()}`);
+    url.searchParams.set('utm_content', extra ? `${contentBase}_${extra}` : contentBase);
+    out.textContent = url.toString(); out.classList.remove('is-empty');
+    return url.toString();
+  };
+  out.classList.add('is-empty');
+  [sel, base, month, content].forEach((el) => el.addEventListener('input', () => { msg.textContent = ''; build(); }));
+  document.getElementById('utmForm').addEventListener('submit', (e) => e.preventDefault());
+
+  copyBtn.addEventListener('click', async () => {
+    const link = build();
+    if (!link) {
+      msg.textContent = !base.value.trim() || base.classList.contains('is-invalid')
+        ? '랜딩 URL을 https://로 시작하는 주소로 입력해 주세요.'
+        : '캠페인 기준월은 YYYYMM 6자리로 입력해 주세요.';
+      (base.classList.contains('is-invalid') || !base.value.trim() ? base : month).focus();
       return;
     }
-    msg.textContent = '';
-    form.reset();
-    showToast('견적 요청이 접수되었습니다. 곧 이메일로 안내드릴게요!');
-  });
-  form.addEventListener('input', (e) => {
-    if (e.target.classList.contains('is-invalid') && e.target.checkValidity()) {
-      e.target.classList.remove('is-invalid');
-      e.target.setAttribute('aria-invalid', 'false');
-      msg.textContent = '';
+    try {
+      await navigator.clipboard.writeText(link);
+      showToast('추적 링크를 복사했어요.');
+    } catch {
+      const r = document.createRange(); r.selectNodeContents(out);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      showToast('링크를 선택해 두었어요. Cmd/Ctrl+C로 복사하세요.');
     }
   });
 })();
