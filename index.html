@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>셀레디 Seledi — 구매대행 lite · 배송대행 · 결제대행</title>
+  <meta name="description" content="사고, 보내고, 결제까지. 해외쇼핑은 셀레디가 대신합니다. 구매대행 lite, 배송대행, 결제대행을 한 곳에서." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ 1. NAV ============ -->
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="#top" class="logo" aria-label="셀레디 홈">
+        <span class="logo__mark" aria-hidden="true">S</span>
+        <span class="logo__text">Seledi</span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="주요 메뉴">
+        <a href="#buy">구매대행 lite</a>
+        <a href="#ship">배송대행</a>
+        <a href="#pay">결제대행</a>
+        <a href="#pricing">요금</a>
+        <a href="#faq">FAQ</a>
+        <div class="nav__mobile-actions">
+          <a href="#" class="nav__login">로그인</a>
+          <a href="#cta" class="btn btn--utility">시작하기</a>
+        </div>
+      </nav>
+      <div class="nav__actions">
+        <a href="#" class="nav__login">로그인</a>
+        <a href="#cta" class="btn btn--utility">시작하기</a>
+      </div>
+      <button class="nav__burger" id="navBurger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ 2. HERO ============ -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy reveal">
+          <span class="badge">해외직구, 이제 한 곳에서</span>
+          <h1 class="display">사고, 보내고, 결제까지.<br />해외쇼핑은 <span class="nowrap">셀레디가</span> 대신합니다.</h1>
+          <p class="lead">결제가 막힌 사이트도, 한국 배송이 안 되는 쇼핑몰도 괜찮아요. 링크 하나만 보내주시면 구매·배송·결제를 셀레디가 처리합니다.</p>
+          <div class="hero__ctas">
+            <a href="#cta" class="btn btn--primary">무료로 견적 받기</a>
+            <a href="#services" class="btn btn--secondary">서비스 둘러보기</a>
+          </div>
+          <!-- TODO(실제정보): 누적 이용 건수·만족도 수치 -->
+          <ul class="proof">
+            <li><strong>120,000+</strong><span>누적 처리 건수</span></li>
+            <li><strong>4.9 / 5</strong><span>평균 만족도</span></li>
+            <li><strong>40+</strong><span>지원 국가</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__art reveal" aria-hidden="true">
+          <svg viewBox="0 0 480 420" class="hero-svg">
+            <!-- dotted route -->
+            <path d="M60 330 C 140 250, 210 360, 300 250 S 420 120, 430 80" fill="none" stroke="#a39e98" stroke-width="2" stroke-dasharray="4 8" stroke-linecap="round"/>
+            <!-- globe -->
+            <g transform="translate(250 220)">
+              <circle r="120" fill="#fff" stroke="#e6e6e6" stroke-width="2"/>
+              <ellipse rx="120" ry="44" fill="none" stroke="#e6e6e6" stroke-width="2"/>
+              <ellipse rx="50" ry="120" fill="none" stroke="#e6e6e6" stroke-width="2"/>
+              <line x1="-120" y1="0" x2="120" y2="0" stroke="#e6e6e6" stroke-width="2"/>
+            </g>
+            <!-- box sticker (teal) -->
+            <g class="float f1" transform="translate(70 250)">
+              <rect width="110" height="96" rx="14" fill="#2a9d99"/>
+              <path d="M0 30 H110" stroke="#1f7a77" stroke-width="4"/>
+              <rect x="42" y="0" width="26" height="46" fill="#fff" opacity=".9"/>
+              <text x="55" y="80" text-anchor="middle" font-family="Inter" font-weight="700" font-size="14" fill="#fff">SHIP</text>
+            </g>
+            <!-- card sticker (purple) -->
+            <g class="float f2" transform="translate(300 270) rotate(-8)">
+              <rect width="140" height="88" rx="12" fill="#d6b6f6"/>
+              <rect x="14" y="20" width="26" height="20" rx="4" fill="#391c57" opacity=".85"/>
+              <rect x="14" y="56" width="70" height="8" rx="4" fill="#391c57" opacity=".5"/>
+              <rect x="92" y="56" width="32" height="8" rx="4" fill="#391c57" opacity=".5"/>
+            </g>
+            <!-- bag sticker (orange) -->
+            <g class="float f3" transform="translate(160 60)">
+              <path d="M24 30 C24 6, 72 6, 72 30" fill="none" stroke="#793400" stroke-width="6" stroke-linecap="round"/>
+              <rect x="0" y="28" width="96" height="92" rx="14" fill="#dd5b00"/>
+              <circle cx="30" cy="52" r="5" fill="#fff"/>
+              <circle cx="66" cy="52" r="5" fill="#fff"/>
+            </g>
+            <!-- plane sticker (sky) -->
+            <g class="float f2" transform="translate(372 46) rotate(18)">
+              <circle r="34" fill="#62aef0"/>
+              <path d="M-16 4 L18 -8 L6 18 L2 6 Z" fill="#fff"/>
+            </g>
+            <!-- check sticker (green) -->
+            <g class="float f1" transform="translate(410 190)">
+              <circle r="22" fill="#1aae39"/>
+              <path d="M-9 0 L-2 7 L10 -7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- heart sticker (pink) -->
+            <g class="float f3" transform="translate(52 120)">
+              <path d="M0 10 C0 -6, 22 -6, 22 10 C22 -6, 44 -6, 44 10 C44 28, 22 38, 22 44 C22 38, 0 28, 0 10Z" fill="#ff64c8"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. COMPANIES → 지원 국가 띠 ============ -->
+    <section class="strip" aria-label="지원 국가">
+      <div class="container strip__inner">
+        <p class="strip__label">전 세계 주요 쇼핑몰에서 이용할 수 있어요</p>
+        <!-- TODO(실제정보): 지원 국가/쇼핑몰 목록 -->
+        <ul class="strip__list">
+          <li>🇺🇸 미국</li>
+          <li>🇯🇵 일본</li>
+          <li>🇨🇳 중국</li>
+          <li>🇬🇧 영국</li>
+          <li>🇩🇪 독일</li>
+          <li>🇫🇷 프랑스</li>
+          <li>🇮🇹 이탈리아</li>
+          <li>🇦🇺 호주</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 4. PROBLEM ============ -->
+    <section class="section" id="problem">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">PROBLEM</span>
+          <h2 class="h1">해외직구, 이런 게 막막하셨죠?</h2>
+        </div>
+        <div class="grid grid--3">
+          <article class="card reveal">
+            <div class="card__icon tint-purple" aria-hidden="true">💳</div>
+            <h3 class="h3">결제가 안 돼요</h3>
+            <p>국내 카드는 거절되고, 현지 결제수단만 받는 사이트가 생각보다 많아요.</p>
+            <span class="tag">결제대행으로 해결</span>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon tint-teal" aria-hidden="true">📦</div>
+            <h3 class="h3">한국으로 안 보내줘요</h3>
+            <p>마음에 드는 상품을 찾았는데 “국내 배송 불가”. 해외 배송비는 상품값만큼 나오고요.</p>
+            <span class="tag">배송대행으로 해결</span>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon tint-orange" aria-hidden="true">🛒</div>
+            <h3 class="h3">주문 자체가 번거로워요</h3>
+            <p>회원가입, 현지 주소, 외국어 문의까지. 하나 사려다 반나절이 지나가요.</p>
+            <span class="tag">구매대행 lite로 해결</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. SOLUTION → 서비스 3종 요약 ============ -->
+    <section class="section section--white" id="services">
+      <div class="container">
+        <div class="split reveal">
+          <div class="split__media" aria-hidden="true">
+            <div class="stack">
+              <div class="stack__row"><span class="dot dot--orange"></span>구매대행 lite<span class="stack__step">주문</span></div>
+              <div class="stack__row"><span class="dot dot--purple"></span>결제대행<span class="stack__step">결제</span></div>
+              <div class="stack__row"><span class="dot dot--teal"></span>배송대행<span class="stack__step">배송</span></div>
+              <div class="stack__done">✓ 집 앞까지 도착</div>
+            </div>
+          </div>
+          <div class="split__copy">
+            <span class="eyebrow">SOLUTION</span>
+            <h2 class="h1">필요한 만큼만 골라 쓰는<br />해외쇼핑 대행</h2>
+            <p class="lead">세 가지 서비스는 따로 써도, 함께 써도 됩니다. 막힌 단계만 셀레디에 맡기세요.</p>
+          </div>
+        </div>
+
+        <div class="grid grid--3 services">
+          <a href="#buy" class="svc reveal">
+            <div class="svc__band band-orange"><span>01</span></div>
+            <div class="svc__body">
+              <h3 class="h3">구매대행 lite</h3>
+              <p>링크만 보내면 주문은 저희가. 가벼운 수수료로 대신 사드려요.</p>
+              <span class="svc__more">자세히 보기 →</span>
+            </div>
+          </a>
+          <a href="#ship" class="svc reveal">
+            <div class="svc__band band-teal"><span>02</span></div>
+            <div class="svc__body">
+              <h3 class="h3">배송대행</h3>
+              <p>현지 창고 주소로 받아 합배송·재포장 후 한국까지 안전하게.</p>
+              <span class="svc__more">자세히 보기 →</span>
+            </div>
+          </a>
+          <a href="#pay" class="svc reveal">
+            <div class="svc__band band-purple"><span>03</span></div>
+            <div class="svc__body">
+              <h3 class="h3">결제대행</h3>
+              <p>해외 카드·현지 결제수단이 필요한 곳도 셀레디가 대신 결제.</p>
+              <span class="svc__more">자세히 보기 →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. FEATURES — 서비스 상세 ×3 ============ -->
+    <section class="section" id="buy">
+      <div class="container feature reveal">
+        <div class="feature__art art-orange" aria-hidden="true">
+          <div class="mock">
+            <div class="mock__bar"><i></i><i></i><i></i></div>
+            <div class="mock__field">https://shop.example.com/item/1234</div>
+            <div class="mock__btn">링크로 주문 요청</div>
+            <div class="mock__line"></div><div class="mock__line short"></div>
+          </div>
+        </div>
+        <div class="feature__copy">
+          <span class="pill-label"><span class="dot dot--orange"></span>구매대행 lite</span>
+          <h2 class="h1">링크 하나로 끝나는 해외 주문</h2>
+          <p class="lead">회원가입도, 외국어 문의도 필요 없어요. 상품 링크와 옵션만 알려주시면 셀레디가 대신 주문합니다.</p>
+          <ul class="checks">
+            <li>상품 링크·옵션만 입력하면 주문 대행</li>
+            <li>꼭 필요한 것만 담은 lite 요금제로 수수료 부담 ↓</li>
+            <li>현지 입고 시 기본 검수 및 사진 제공</li>
+          </ul>
+          <a href="#cta" class="btn btn--utility">구매대행 신청하기</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="ship">
+      <div class="container feature feature--reverse reveal">
+        <div class="feature__art art-teal" aria-hidden="true">
+          <div class="mock">
+            <div class="mock__bar"><i></i><i></i><i></i></div>
+            <div class="track">
+              <div class="track__step is-done"><b></b>현지 창고 입고</div>
+              <div class="track__step is-done"><b></b>합배송 · 재포장</div>
+              <div class="track__step is-now"><b></b>항공 운송 중</div>
+              <div class="track__step"><b></b>통관 · 국내 배송</div>
+            </div>
+          </div>
+        </div>
+        <div class="feature__copy">
+          <span class="pill-label"><span class="dot dot--teal"></span>배송대행</span>
+          <h2 class="h1">한국 배송이 안 되는 곳도,<br />문 앞까지</h2>
+          <p class="lead">셀레디 현지 창고 주소로 주문하세요. 여러 쇼핑몰 상품을 모아 한 번에 보내드려요.</p>
+          <ul class="checks">
+            <li>국가별 현지 창고 주소 무료 제공</li>
+            <li>합배송 · 재포장으로 부피와 배송비 절약</li>
+            <li>입고부터 도착까지 실시간 배송 추적</li>
+          </ul>
+          <a href="#cta" class="btn btn--utility">배송대행 신청하기</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pay">
+      <div class="container feature reveal">
+        <div class="feature__art art-purple" aria-hidden="true">
+          <div class="mock">
+            <div class="mock__bar"><i></i><i></i><i></i></div>
+            <div class="receipt">
+              <div><span>상품 금액</span><span>$128.00</span></div>
+              <!-- TODO(실제정보): 예시 환율/수수료 -->
+              <div><span>적용 환율</span><span>₩1,380</span></div>
+              <div><span>결제대행 수수료</span><span>₩5,300</span></div>
+              <div class="receipt__total"><span>최종 결제</span><span>₩181,940</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="feature__copy">
+          <span class="pill-label"><span class="dot dot--purple"></span>결제대행</span>
+          <h2 class="h1">카드가 막혀도<br />결제는 막히지 않게</h2>
+          <p class="lead">해외 카드나 현지 결제수단만 받는 사이트도 걱정 마세요. 원화로 결제하면 셀레디가 대신 결제합니다.</p>
+          <ul class="checks">
+            <li>국내 카드 거절 사이트 · 현지 결제수단 대행</li>
+            <li>적용 환율과 수수료를 결제 전에 투명하게 공개</li>
+            <li>결제 영수증 및 내역 제공</li>
+          </ul>
+          <a href="#cta" class="btn btn--utility">결제대행 신청하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. HOW IT WORKS ============ -->
+    <section class="section section--white" id="how">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">HOW IT WORKS</span>
+          <h2 class="h1">딱 세 단계면 충분해요</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">1</span>
+            <h3 class="h3">신청 · 링크 접수</h3>
+            <p>원하는 서비스를 고르고 상품 링크나 주문 정보를 보내주세요.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">2</span>
+            <h3 class="h3">견적 확인 · 결제</h3>
+            <p>수수료와 예상 배송비가 담긴 견적을 확인하고 원화로 결제해요.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">3</span>
+            <h3 class="h3">처리 · 국내 도착</h3>
+            <p>현지에서 구매·결제·배송을 처리하고, 집 앞까지 보내드려요.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 8. TESTIMONIAL ============ -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head section__head--row reveal">
+          <div>
+            <span class="eyebrow">REVIEWS</span>
+            <h2 class="h1">먼저 써본 분들의 이야기</h2>
+          </div>
+          <div class="carousel__ctrl">
+            <button class="icon-btn" id="revPrev" aria-label="이전 후기">←</button>
+            <button class="icon-btn" id="revNext" aria-label="다음 후기">→</button>
+          </div>
+        </div>
+        <!-- TODO(실제정보): 실제 고객 후기로 교체 -->
+        <div class="carousel" id="reviewTrack">
+          <figure class="review">
+            <div class="stars" aria-label="별점 5점">★★★★★</div>
+            <blockquote>“일본 한정판 굿즈를 링크만 보내서 받았어요. 회원가입도 안 했는데 일주일 만에 도착!”</blockquote>
+            <figcaption><span class="avatar a-pink">김</span><div><b>김O연</b><small>구매대행 lite 이용</small></div></figcaption>
+          </figure>
+          <figure class="review">
+            <div class="stars" aria-label="별점 5점">★★★★★</div>
+            <blockquote>“미국 쇼핑몰 세 곳 주문을 합배송했더니 배송비가 절반 가까이 줄었어요.”</blockquote>
+            <figcaption><span class="avatar a-teal">박</span><div><b>박O준</b><small>배송대행 이용</small></div></figcaption>
+          </figure>
+          <figure class="review">
+            <div class="stars" aria-label="별점 5점">★★★★★</div>
+            <blockquote>“계속 카드 거절되던 유럽 사이트, 결제대행으로 바로 해결. 환율도 미리 보여줘서 좋았어요.”</blockquote>
+            <figcaption><span class="avatar a-purple">이</span><div><b>이O희</b><small>결제대행 이용</small></div></figcaption>
+          </figure>
+          <figure class="review">
+            <div class="stars" aria-label="별점 5점">★★★★★</div>
+            <blockquote>“검수 사진을 보내줘서 안심됐어요. 문의 답변도 빨라요.”</blockquote>
+            <figcaption><span class="avatar a-orange">최</span><div><b>최O우</b><small>구매대행 lite 이용</small></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. PRICING ============ -->
+    <section class="section section--white" id="pricing">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">PRICING</span>
+          <h2 class="h1">숨은 비용 없는 요금</h2>
+          <p class="lead">아래 금액은 예시이며, 정확한 금액은 견적에서 확인할 수 있어요.</p>
+        </div>
+        <!-- TODO(실제정보): 실제 요금 -->
+        <div class="grid grid--3 plans">
+          <article class="plan reveal">
+            <span class="pill-label"><span class="dot dot--orange"></span>구매대행 lite</span>
+            <p class="plan__price"><b>5%</b><span>상품가 기준 수수료</span></p>
+            <ul class="checks checks--sm">
+              <li>링크 주문 대행</li>
+              <li>기본 검수 · 사진 1장</li>
+              <li>1:1 채팅 문의</li>
+            </ul>
+            <a href="#cta" class="btn btn--utility btn--block">견적 받기</a>
+          </article>
+          <article class="plan plan--featured reveal">
+            <span class="plan__badge">가장 많이 써요</span>
+            <span class="pill-label"><span class="dot dot--teal"></span>배송대행</span>
+            <p class="plan__price"><b>₩8,900~</b><span>0.5kg 기준 배송비</span></p>
+            <ul class="checks checks--sm">
+              <li>현지 창고 주소 무료</li>
+              <li>합배송 · 재포장</li>
+              <li>실시간 배송 추적</li>
+            </ul>
+            <a href="#cta" class="btn btn--primary btn--block">견적 받기</a>
+          </article>
+          <article class="plan reveal">
+            <span class="pill-label"><span class="dot dot--purple"></span>결제대행</span>
+            <p class="plan__price"><b>4%</b><span>결제 금액 기준 수수료</span></p>
+            <ul class="checks checks--sm">
+              <li>현지 결제수단 대행</li>
+              <li>환율 · 수수료 사전 공개</li>
+              <li>결제 영수증 제공</li>
+            </ul>
+            <a href="#cta" class="btn btn--utility btn--block">견적 받기</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10. FAQ (Objection handling) ============ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="h1">자주 묻는 질문</h2>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>관부가세는 어떻게 되나요?</summary>
+            <div class="faq__a"><p>면세 한도를 넘는 경우 관부가세가 발생할 수 있어요. 견적 단계에서 예상 세금을 함께 안내해 드립니다.</p></div>
+          </details>
+          <details>
+            <summary>배송 중 파손되거나 분실되면요?</summary>
+            <div class="faq__a"><p>출고 전 재포장으로 파손을 줄이고, 운송 중 사고는 보상 규정에 따라 처리해 드려요.</p></div>
+          </details>
+          <details>
+            <summary>도착까지 얼마나 걸리나요?</summary>
+            <div class="faq__a"><p>국가와 쇼핑몰에 따라 다르지만, 현지 창고 입고 후 보통 5~10일 내외로 받아보실 수 있어요.</p></div>
+          </details>
+          <details>
+            <summary>세 서비스를 같이 써도 되나요?</summary>
+            <div class="faq__a"><p>물론이에요. 예를 들어 결제대행 + 배송대행처럼 필요한 단계만 조합해서 신청할 수 있어요.</p></div>
+          </details>
+          <details>
+            <summary>주문을 취소하거나 환불할 수 있나요?</summary>
+            <div class="faq__a"><p>현지 주문 전이라면 전액 환불돼요. 주문 이후에는 쇼핑몰의 취소·반품 정책을 따릅니다.</p></div>
+          </details>
+          <details>
+            <summary>구매가 금지된 품목도 있나요?</summary>
+            <div class="faq__a"><p>국내 반입 금지·제한 품목은 대행이 어려워요. 신청 시 확인해 드리니 편하게 문의하세요.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11. FINAL CTA (night band) ============ -->
+    <section class="night" id="cta">
+      <div class="night__stars" aria-hidden="true">
+        <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
+        <span class="star s4"></span><span class="star s5"></span><span class="star s6"></span>
+        <span class="sticker st1">📦</span><span class="sticker st2">💳</span><span class="sticker st3">🛍️</span>
+      </div>
+      <div class="container night__inner reveal">
+        <h2 class="display display--sm">원하는 해외 상품,<br />링크만 보내주세요</h2>
+        <p class="lead">영업일 기준 1일 이내에 무료 견적을 보내드려요.</p>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <label class="sr-only" for="ctaLink">상품 링크</label>
+          <input id="ctaLink" type="url" placeholder="https://상품-링크를-붙여넣어-주세요" required />
+          <label class="sr-only" for="ctaEmail">이메일</label>
+          <input id="ctaEmail" type="email" placeholder="견적 받을 이메일" required />
+          <button type="submit" class="btn btn--primary">무료 견적 받기</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 12. FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#top" class="logo"><span class="logo__mark" aria-hidden="true">S</span><span class="logo__text">Seledi</span></a>
+        <p>사고, 보내고, 결제까지.<br />해외쇼핑 대행 셀레디</p>
+      </div>
+      <div class="footer__col">
+        <h4>서비스</h4>
+        <a href="#buy">구매대행 lite</a><a href="#ship">배송대행</a><a href="#pay">결제대행</a><a href="#pricing">요금</a>
+      </div>
+      <div class="footer__col">
+        <h4>고객지원</h4>
+        <a href="#faq">자주 묻는 질문</a><a href="#">1:1 문의</a><a href="#">공지사항</a><a href="#">이용 가이드</a>
+      </div>
+      <div class="footer__col">
+        <h4>회사</h4>
+        <a href="#">회사 소개</a><a href="#">이용약관</a><a href="#">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <!-- TODO(실제정보): 사업자 정보 -->
+      <p>상호 셀레디 · 대표 OOO · 사업자등록번호 000-00-00000 · 통신판매업 0000-서울-0000<br />고객센터 0000-0000 (평일 10:00–18:00)</p>
+      <p>© 2026 Seledi. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>
