@@ -37,6 +37,8 @@ python3 -m http.server 8000
 index.html        페이지 마크업 (모든 섹션)
 css/style.css     디자인 토큰(:root 변수), 컴포넌트, 반응형
 js/main.js        모바일 메뉴, 스크롤 등장 효과, FAQ, 캐러셀, UTM 링크 생성기
+js/chatbot.js     AI 챗봇 위젯 (예시 답변)
+css/chatbot.css   챗봇 스타일
 assets/           파비콘
 ```
 
@@ -61,6 +63,15 @@ Notion 스타일 디자인 시스템을 바탕으로 합니다.
 ```
 
 생성 규칙: `utm_campaign = {접두어}_{YYYYMM}`, `utm_content = {기본값}_{입력한 콘텐츠 구분}`
+
+## AI 챗봇 (예시 답변)
+
+오른쪽 아래 **AI에게 물어보기** 버튼을 누르면 GA4 도우미가 열립니다. 모바일에서는 전체 화면으로 열려요.
+
+- 지금은 실제 AI가 아니라 `js/chatbot.js`의 `KNOWLEDGE` 표에서 키워드로 정해진 답을 골라 보여주는 예시 버전입니다.
+- 답변 아래에는 관련 섹션으로 이동하는 링크가 붙습니다.
+- 답을 추가하거나 고치려면 `KNOWLEDGE`에 `{ keys, text, link }` 항목을 추가하거나 수정하면 됩니다.
+- 실제 AI로 바꿀 때는 `getAnswer()` 함수만 API 호출로 교체하면 됩니다. 화면 코드는 바꿀 필요가 없습니다.
 
 ## 공개 범위
 
