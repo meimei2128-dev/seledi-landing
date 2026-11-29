@@ -1,7 +1,7 @@
-/* GA4 Work Hub — AI 챗봇 (임시 답변 버전)
- * 지금은 KNOWLEDGE 표에서 키워드로 답을 고르는 모의 응답입니다.
- * 실제 AI로 바꿀 때는 getAnswer()만 API 호출로 교체하면 됩니다.
- * getAnswer()는 { text, link? } 를 돌려주는 async 함수입니다.
+/* GA4 Work Hub — AI 챗봇
+ * getAnswer()는 먼저 같은 출처의 /api/chat (server.js → DeepSeek)에 묻고,
+ * 서버가 없거나(GitHub Pages) API 키가 없으면 KNOWLEDGE 키워드 매칭 예시 답변으로 전환합니다.
+ * 반환 형태: { text, link? }  — link는 KNOWLEDGE 매칭으로 붙는 관련 섹션 링크.
  */
 (() => {
   const KNOWLEDGE = [
@@ -79,8 +79,8 @@
 
   const normalize = (s) => s.toLowerCase().replace(/\s+/g, '');
 
-  /** 모의 응답. 나중에 실제 AI API 호출로 교체할 자리. */
-  async function getAnswer(question) {
+  /** 키워드 매칭: 가장 관련 있는 KNOWLEDGE 항목 (없으면 null) */
+  function matchKnowledge(question) {
     const q = normalize(question);
     let best = null;
     let bestScore = 0;
@@ -89,8 +89,44 @@
       const score = item.keys.reduce((n, k) => n + (q.includes(normalize(k)) ? normalize(k).length : 0), 0);
       if (score > bestScore) { best = item; bestScore = score; }
     }
+    return best;
+  }
+
+  /** 예시 답변 (서버·API 키가 없을 때) */
+  async function mockAnswer(question) {
     await new Promise((r) => setTimeout(r, 500 + Math.random() * 500)); // 생각하는 시간 흉내
-    return best || FALLBACK;
+    return matchKnowledge(question) || FALLBACK;
+  }
+
+  /* 실제 AI: 같은 출처의 /api/chat (server.js → DeepSeek). 없으면 예시 답변으로 전환. */
+  const history = [];          // [{ role: 'user'|'assistant', content }]
+  let aiAvailable = null;      // null=미확인, true/false
+  let onModeChange = () => {};
+
+  async function getAnswer(question) {
+    if (aiAvailable !== false && location.protocol.startsWith('http')) {
+      try {
+        const r = await fetch('api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: [...history, { role: 'user', content: question }] }),
+        });
+        if (r.ok) {
+          const { text } = await r.json();
+          history.push({ role: 'user', content: question }, { role: 'assistant', content: text });
+          if (history.length > 12) history.splice(0, history.length - 12);
+          if (aiAvailable !== true) { aiAvailable = true; onModeChange(true); }
+          const related = matchKnowledge(question);
+          return { text, link: related && related.link };
+        }
+        // 서버가 없거나(404/405) 키가 없으면(503) 이번 세션은 예시 답변으로 고정
+        if ([404, 405, 501, 503].includes(r.status)) { aiAvailable = false; onModeChange(false); }
+        else return { text: r.status === 429 ? '질문이 너무 많아요. 잠시 후 다시 물어봐 주세요.' : 'AI 답변을 가져오지 못했어요. 잠시 후 다시 시도해 주세요.' };
+      } catch {
+        aiAvailable = false; onModeChange(false);
+      }
+    }
+    return mockAnswer(question);
   }
 
   /* ---------- UI ---------- */
@@ -109,7 +145,7 @@
     <section class="chat__panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
       <header class="chat__head">
         <span class="chat__avatar" aria-hidden="true">G</span>
-        <div class="chat__title"><b id="chatTitle">GA4 도우미</b><small>예시 답변으로 응답 중</small></div>
+        <div class="chat__title"><b id="chatTitle">GA4 도우미</b><small class="chat__mode">무엇이든 물어보세요</small></div>
         <button class="chat__close" type="button" aria-label="챗봇 닫기">✕</button>
       </header>
       <div class="chat__log" role="log" aria-live="polite"></div>
@@ -131,6 +167,8 @@
   const sendBtn = root.querySelector('.chat__send');
   let busy = false;
   let greeted = false;
+  const modeLabel = root.querySelector('.chat__mode');
+  onModeChange = (ai) => { modeLabel.textContent = ai ? 'DeepSeek AI가 답변 중' : '예시 답변으로 응답 중'; };
 
   const scrollDown = () => { log.scrollTop = log.scrollHeight; };
 

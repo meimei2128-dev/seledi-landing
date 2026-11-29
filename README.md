@@ -37,7 +37,9 @@ python3 -m http.server 8000
 index.html        페이지 마크업 (모든 섹션)
 css/style.css     디자인 토큰(:root 변수), 컴포넌트, 반응형
 js/main.js        모바일 메뉴, 스크롤 등장 효과, FAQ, 캐러셀, UTM 링크 생성기
-js/chatbot.js     AI 챗봇 위젯 (예시 답변)
+js/chatbot.js     AI 챗봇 위젯 (AI 우선, 없으면 예시 답변)
+server.js         로컬 서버 + DeepSeek 프록시 (/api/chat)
+.env.example      API 키 설정 템플릿 (.env는 커밋 금지)
 css/chatbot.css   챗봇 스타일
 assets/           파비콘
 ```
@@ -64,14 +66,28 @@ Notion 스타일 디자인 시스템을 바탕으로 합니다.
 
 생성 규칙: `utm_campaign = {접두어}_{YYYYMM}`, `utm_content = {기본값}_{입력한 콘텐츠 구분}`
 
-## AI 챗봇 (예시 답변)
+## AI 챗봇 (DeepSeek V4 Flash)
 
 오른쪽 아래 **AI에게 물어보기** 버튼을 누르면 GA4 도우미가 열립니다. 모바일에서는 전체 화면으로 열려요.
 
-- 지금은 실제 AI가 아니라 `js/chatbot.js`의 `KNOWLEDGE` 표에서 키워드로 정해진 답을 골라 보여주는 예시 버전입니다.
-- 답변 아래에는 관련 섹션으로 이동하는 링크가 붙습니다.
-- 답을 추가하거나 고치려면 `KNOWLEDGE`에 `{ keys, text, link }` 항목을 추가하거나 수정하면 됩니다.
-- 실제 AI로 바꿀 때는 `getAnswer()` 함수만 API 호출로 교체하면 됩니다. 화면 코드는 바꿀 필요가 없습니다.
+### 로컬에서 실제 AI로 실행
+
+```bash
+cp .env.example .env      # 처음 한 번
+# .env 의 DEEPSEEK_API_KEY= 뒤에 키 붙여넣고 저장
+node server.js            # → http://localhost:8787
+```
+
+- `server.js`는 사이트 파일을 제공하고, 챗봇 질문을 `/api/chat`으로 받아 DeepSeek V4 Flash(OpenRouter 경유)에 대신 물어봅니다. **API 키는 서버에만 있고 브라우저로 전달되지 않습니다.**
+- 외부 패키지 설치가 필요 없습니다 (Node 18 이상).
+- `.env`는 `.gitignore`로 GitHub에 올라가지 않습니다.
+
+### 예시 답변 모드
+
+서버가 없거나(GitHub Pages, `python3 -m http.server`) 키가 없으면 자동으로 `js/chatbot.js`의 `KNOWLEDGE` 키워드 매칭 예시 답변으로 동작합니다. 대화창 상단에 현재 모드가 표시됩니다.
+
+- 답변 아래에는 관련 섹션으로 이동하는 링크가 붙습니다 (AI 답변에도 동일).
+- AI의 답변 범위는 `server.js`의 `SYSTEM_PROMPT`(공개 가능한 페이지 내용만)로 정합니다.
 
 ## 공개 범위
 
